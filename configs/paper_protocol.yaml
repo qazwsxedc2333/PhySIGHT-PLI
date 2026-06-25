@@ -1,0 +1,26 @@
+target_name: pAffinity
+temporal_blocks:
+  historical_fit: "<=2016"
+  meta_fit: "2016"
+  selection: "2017"
+  test: "2018-2019"
+evidence_dimensions:
+  chemical: 2069
+  geometry: 142
+  radial: 1685
+  interaction_counts: 16
+  multibody: 1350
+  gems_b6: 5021
+base_portfolio:
+  explicit_predictors: 11
+  gems_predictors: 3
+fusion:
+  candidates:
+    ridge_alphas: [1.0e-8, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0]
+    additional: [huber, convex, mean]
+  selected: ridge_alpha100
+fallback: fixed_0.5_lightgbm_0.5_xgboost
+bootstrap:
+  resamples: 10000
+  protein_cluster_identity: 0.30
+  seed: 20260625

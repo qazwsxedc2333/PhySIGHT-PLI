@@ -1,8 +1,8 @@
 # PhySIGHT-PLI
 
-Minimal reproducible code for leakage-controlled temporal protein-ligand binding-affinity prediction.
+Reproducible code for leakage-controlled temporal protein-ligand binding-affinity prediction.
 
-This repository contains the public implementation of the PhySIGHT-PLI protocol: chronological splitting, multi-view base prediction, validation-selected Ridge fusion, GEMS-coverage fallback, paired bootstrap uncertainty, and CASF-style scoring/ranking utilities. Large benchmark assets are not included; place downloaded PDBbind/CASF/GEMS-derived tables under `data/` following `docs/DATA.md`.
+This repository contains two implementations. The toy workflow provides a small installation smoke test. The paper workflow reproduces validation-selected fusion over 14 out-of-period base predictions, GEMS-coverage fallback, endpoint-stratified evaluation, protein-cluster bootstrap, and CASF-style scoring/ranking. Large benchmark assets are not included; place downloaded PDBbind/CASF/GEMS-derived tables under `data/` following `docs/DATA.md`.
 
 ## Quick Start
 
@@ -17,13 +17,30 @@ python scripts/run_casf_summary.py --input examples/toy_casf_table.csv --predict
 
 The toy run is only a smoke test. It verifies the protocol and file formats without redistributing benchmark data.
 
-## Input Table Format
+## Paper Workflow
+
+The exact paper-level fusion and audit entry points are:
+
+```bash
+python scripts/run_paper_fusion.py \
+  --input data/processed/paper_base_predictions.csv \
+  --out-dir outputs/paper_fusion
+
+python scripts/run_endpoint_cluster_audit.py \
+  --input data/processed/temporal_audit.csv \
+  --out-dir outputs/endpoint_cluster_audit
+```
+
+See `docs/PAPER_REPRODUCIBILITY.md` and `configs/paper_protocol.yaml` for the
+table contracts and frozen settings.
+
+## Toy Input Format
 
 The temporal protocol expects one CSV table with:
 
 - `complex_id`: unique complex identifier.
 - `split`: one of `fit`, `meta_fit`, `select`, or `test`.
-- `target`: pK affinity value.
+- `target`: pAffinity value.
 - `has_gems`: `1` if all GEMS B6-derived evidence is available, otherwise `0`.
 - feature columns prefixed by one of `chem_`, `geom_`, `radial_`, `inter_`, `multi_`, or `gems_`.
 
@@ -58,10 +75,10 @@ python scripts/run_casf_summary.py \
 
 Included:
 
-- reusable PhySIGHT-PLI protocol implementation;
-- command-line scripts for temporal evaluation, bootstrap, and CASF summaries;
+- paper-level validation-selected fusion and GEMS pooling;
+- command-line scripts for temporal evaluation, endpoint audits, bootstrap, and CASF summaries;
 - toy examples and tests;
-- data-preparation guidance.
+- frozen paper configuration and data-preparation guidance.
 
 Excluded:
 
