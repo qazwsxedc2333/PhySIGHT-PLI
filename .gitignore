@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+*.conda/
+
+# Large or generated data
+data/raw/
+data/processed/
+data/gems_zenodo/
+data/**/*.pt
+data/**/*.pkl
+data/**/*.npy
+data/**/*.npz
+data/**/*.parquet
+outputs/
+results/
+logs/
+
+# Local/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+

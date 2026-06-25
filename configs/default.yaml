@@ -1,0 +1,15 @@
+id_column: complex_id
+split_column: split
+target_column: target
+gems_available_column: has_gems
+feature_prefixes:
+  chemical: "chem_"
+  geometry: "geom_"
+  radial: "radial_"
+  interaction: "inter_"
+  multibody: "multi_"
+  gems_b6: "gems_"
+ridge_alphas: [0.1, 1.0, 10.0, 100.0, 1000.0]
+bootstrap_resamples: 10000
+random_seed: 2026
+
